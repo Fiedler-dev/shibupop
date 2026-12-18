@@ -392,7 +392,7 @@
     // Set the starting balance and edit the shop rewards here.
     // Give each reward a unique id. Keep that id when updating a reward that was already purchased.
     // Add your images to photos/ and set photo to a path such as "photos/coffee.jpg".
-    const startingPoints = 100;
+    const startingPoints = 50;
     const products = [
       {
         id: "snack-delivery",
@@ -437,7 +437,7 @@
       }
     ];
 
-    const storageKey = "for-keeps:shibu-shop:v1:" + new URL("./", location.href).pathname;
+    const storageKey = "for-keeps:shibu-shop:v2:" + new URL("./", location.href).pathname;
     let purchases = [];
     let selectedFilter = "all";
     let activeProduct = null;
