@@ -426,6 +426,7 @@
       },
       {
         id: "fries-for-two",
+        retired: true,
         title: "Fries for Two",
         price: 20,
         photo: "",
@@ -534,7 +535,7 @@
       let visible = 0;
       for (const { card, product, ownedLabel } of cards) {
         const owned = isPurchased(product);
-        const matchesFilter = selectedFilter === "all" || owned;
+        const matchesFilter = selectedFilter === "purchased" ? owned : !product.retired;
         const matchesSearch = [product.title, product.category, product.description]
           .join(" ").toLowerCase().includes(query);
         card.hidden = !matchesFilter || !matchesSearch;
