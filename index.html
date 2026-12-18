@@ -437,7 +437,7 @@
 
     const storageKey = "for-keeps:shibu-shop:v1:" + new URL("./", location.href).pathname;
     let purchases = [];
-    let category = "all";
+    let selectedFilter = "all";
     let activeProduct = null;
     let buying = false;
 
@@ -533,16 +533,15 @@
       let visible = 0;
       for (const { card, product, ownedLabel } of cards) {
         const owned = isPurchased(product);
-        const matchesCategory = category === "all" ||
-          (category === "purchased" ? owned : product.category === category);
+        const matchesFilter = selectedFilter === "all" || owned;
         const matchesSearch = [product.title, product.category, product.description]
           .join(" ").toLowerCase().includes(query);
-        card.hidden = !matchesCategory || !matchesSearch;
+        card.hidden = !matchesFilter || !matchesSearch;
         ownedLabel.hidden = !owned;
         if (!card.hidden) visible += 1;
       }
       empty.hidden = visible > 0;
-      empty.textContent = category === "purchased" && purchases.length === 0
+      empty.textContent = selectedFilter === "purchased" && purchases.length === 0
         ? "Your purchased rewards will appear here."
         : "No rewards match your search.";
       updateDetail();
@@ -587,10 +586,8 @@
       activeProduct = null;
     });
 
-    const categories = [...new Set(products.map(product => product.category))];
     const options = [
       ["all", "All rewards"],
-      ...categories.map(name => [name, name]),
       ["purchased", "My purchases"]
     ];
     for (const [value, label] of options) {
@@ -598,9 +595,9 @@
       filter.type = "button";
       filter.className = "filter";
       filter.textContent = label;
-      filter.setAttribute("aria-pressed", String(value === category));
+      filter.setAttribute("aria-pressed", String(value === selectedFilter));
       filter.addEventListener("click", () => {
-        category = value;
+        selectedFilter = value;
         filters.querySelector('[aria-pressed="true"]').setAttribute("aria-pressed", "false");
         filter.setAttribute("aria-pressed", "true");
         renderShop();
